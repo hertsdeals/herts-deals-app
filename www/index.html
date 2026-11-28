@@ -8,7 +8,7 @@
 <title>Herts Deals</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--navy:#0D3B66;--red:#BC1B22;--ink:#1E293B;--text:#475569;--muted:#64748B;--line:#E2E8F0;--soft:#F5F5F5;--pill:#DBE2EA;--chip:#EEF2F7;--r:14px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{--sh-sm:0 0 0 .5px rgba(15,23,42,.04),0 1px 1px rgba(15,23,42,.05),0 2px 4px rgba(15,23,42,.06);--sh-md:0 0 0 .5px rgba(15,23,42,.04),0 1px 2px rgba(15,23,42,.05),0 4px 8px rgba(15,23,42,.06),0 10px 24px rgba(15,23,42,.07);--e-out:cubic-bezier(.22,1,.36,1);--e-in:cubic-bezier(.55,0,1,.45);--e-io:cubic-bezier(.65,0,.35,1);--navy:#0D3B66;--red:#BC1B22;--ink:#1E293B;--text:#475569;--muted:#64748B;--line:rgba(15,23,42,.1);--soft:#F5F5F5;--pill:rgba(13,59,102,.16);--chip:#EEF2F7;--r:14px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#fff;overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -22,9 +22,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .shell{position:relative;max-width:480px;height:100%;margin:0 auto;background:#fff;overflow:hidden}
 .view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(84px + var(--sb));background:#fff;scrollbar-width:none}
 .view::-webkit-scrollbar{display:none}
-.view.detail{z-index:20;padding-bottom:calc(40px + var(--sb));animation:in .3s cubic-bezier(.2,.8,.2,1)}
+.view.detail{z-index:20;padding-bottom:calc(40px + var(--sb));animation:in .32s var(--e-out)}
 .view.detail.has-cta{padding-bottom:calc(110px + var(--sb))}
-.view.leaving{animation:out .22s ease forwards}
+.view.leaving{animation:out .2s var(--e-in) forwards;pointer-events:none}
 @keyframes in{from{transform:translateX(100%)}}
 @keyframes out{to{transform:translateX(100%)}}
 
@@ -58,7 +58,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .card .ph{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--chip)}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;padding:6px 9px;border-radius:999px;text-transform:uppercase}
-.star{position:absolute;right:10px;bottom:10px;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.star{position:absolute;right:10px;bottom:10px;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-sm)}.star svg{width:18px;height:18px;display:block;fill:currentColor}
 .save{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--ink)}
 .save svg.i{width:16px;height:16px}
 .save.on{color:var(--red)}
@@ -112,7 +112,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .dtop{position:absolute;top:calc(10px + var(--st));left:14px;right:14px;display:flex;justify-content:space-between;z-index:3;pointer-events:none}
 .dtop>*{pointer-events:auto}
 .dtop .g{display:flex;gap:8px}
-.cb{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.cb{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;color:var(--ink);box-shadow:var(--sh-md)}
 .cb.on{color:var(--red)}
 .cb.on svg.i{fill:var(--red)}
 .dimg{aspect-ratio:1/1;max-height:420px;width:100%;background:var(--chip);position:relative;overflow:hidden}
@@ -145,7 +145,7 @@ details.acc{border-top:1px solid var(--line)}
 details.acc:last-of-type{border-bottom:1px solid var(--line)}
 details.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:15px 0;font-weight:600;font-size:15px;cursor:pointer}
 details.acc summary::-webkit-details-marker{display:none}
-details.acc summary svg.i{transition:transform .2s;color:var(--muted)}
+details.acc summary svg.i{transition:transform .22s var(--e-io);color:var(--muted)}
 details.acc[open] summary svg.i{transform:rotate(180deg)}
 details.acc .prose{padding-bottom:14px;font-size:14px}
 /* town guides */
@@ -212,7 +212,7 @@ details.acc{scroll-margin-top:calc(70px + var(--st))}
 .bcover img{width:100%;height:100%;object-fit:cover}
 .bcover.plain:after{content:"";position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(188,27,34,.5)}
 .bhead{padding:0 18px;margin-top:-34px;position:relative;z-index:2}
-.bhead .lg{width:72px;height:72px;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.08);font-size:22px}
+.bhead .lg{width:72px;height:72px;border-radius:18px;box-shadow:var(--sh-md);font-size:22px}
 .bhead h1{margin:12px 0 4px;font-size:26px;line-height:1.2}
 .bhead p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
 .tband{background:var(--navy);color:#fff;padding:calc(64px + var(--st)) 18px 26px;position:relative;overflow:hidden}
@@ -249,13 +249,13 @@ details.acc{scroll-margin-top:calc(70px + var(--st))}
 .empty b{display:block;font-family:Caudex,serif;font-size:20px;color:var(--ink);margin-bottom:6px}
 .scrim{position:absolute;inset:0;background:rgba(15,23,42,.4);z-index:40;animation:fi .2s}
 @keyframes fi{from{opacity:0}}
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:20px 20px 0 0;max-height:75%;overflow-y:auto;padding:8px 0 calc(16px + var(--sb));animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:20px 20px 0 0;max-height:75%;overflow-y:auto;padding:8px 0 calc(16px + var(--sb));animation:up .24s var(--e-out)}
 @keyframes up{from{transform:translateY(100%)}}
 .grab{width:36px;height:4px;border-radius:2px;background:#CBD5E1;margin:4px auto 10px}
 .sheet h2{margin:0;padding:4px 20px 10px;font-size:21px}
 .opt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 20px;font-size:15px;border-top:1px solid #F1F5F9}
 .opt.on{color:var(--red);font-weight:700}
-.toast{position:absolute;left:50%;bottom:calc(90px + var(--sb));transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;z-index:60;white-space:nowrap;animation:fi .2s}
+.toast{position:absolute;left:50%;bottom:calc(90px + var(--sb));transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;z-index:60;white-space:nowrap;animation:pop .2s var(--e-out)}
 .loading{display:grid;place-items:center;height:100%;color:var(--muted)}
 .loading img{width:120px;margin-bottom:10px}
 .foot{padding:36px 18px 10px;text-align:center;font-size:12px;color:#94A3B8;line-height:1.6}
@@ -285,9 +285,12 @@ details.acc{scroll-margin-top:calc(70px + var(--st))}
 .eg b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
 
 /* my herts + settings */
-.seg{display:flex;gap:6px;margin:16px 18px 6px;background:var(--soft);border-radius:999px;padding:4px}
-.seg button{flex:1;padding:9px 6px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted)}
-.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg{display:flex;gap:6px;margin:16px 18px 6px;background:var(--soft);border-radius:999px;padding:4px;position:relative}
+.seg button{flex:1;padding:9px 6px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);position:relative;z-index:1;transition:color .2s var(--e-io)}
+.seg button.on{color:var(--navy)}
+.segi{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 20px)/3);border-radius:999px;background:#fff;box-shadow:var(--sh-sm);transform:translateX(calc(var(--k)*(100% + 6px)))}
+.segi.mv{animation:segmv .28s var(--e-io)}
+@keyframes segmv{from{transform:translateX(calc(var(--p)*(100% + 6px)))}}
 .newdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
 .fbtn.on{background:var(--red);border-color:var(--red);color:#fff}
 .fbtn.on svg.i{fill:#fff}
@@ -296,11 +299,72 @@ details.acc{scroll-margin-top:calc(70px + var(--st))}
 .srow b{display:block;font-size:15px;font-weight:600}
 .srow span{font-size:13px;color:var(--muted);line-height:1.4}
 .sw{width:48px;height:28px;border-radius:999px;background:#CBD5E1;position:relative;flex:none;transition:background .2s}
-.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(15,23,42,.06),0 1px 1px rgba(15,23,42,.08),0 2px 5px rgba(15,23,42,.12);transition:transform .24s var(--e-io)}
 .sw.on{background:var(--navy)}
 .sw.on:after{transform:translateX(20px)}
 .note{margin:14px 18px 0;font-size:12.5px;color:var(--muted);line-height:1.5}
 .iconbtn.gear svg.i{width:22px;height:22px}
+
+/* ---------- motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) scale(.95)}}
+@keyframes popout{to{opacity:0;transform:translateX(-50%) scale(.97)}}
+@keyframes fo{to{opacity:0}}
+@keyframes down{to{transform:translateY(100%)}}
+@keyframes settle{from{transform:scale(1.06)}}
+@keyframes swOn{0%{transform:translateX(0) scaleX(1)}45%{transform:translateX(9px) scaleX(1.32)}100%{transform:translateX(20px) scaleX(1)}}
+@keyframes swOff{0%{transform:translateX(20px) scaleX(1)}45%{transform:translateX(11px) scaleX(1.32)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes heart{0%{transform:scale(1)}18%{transform:scale(.78)}55%{transform:scale(1.24)}78%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes flyx{to{transform:translateX(var(--dx))}}
+@keyframes flyy{0%{transform:translateY(0) scale(1)}100%{transform:translateY(var(--dy)) scale(.55)}}
+/* 1. list rows enter 50ms apart; 7. details follow the container */
+.st{animation:rise .32s var(--e-out) both;animation-delay:calc(var(--d,0ms) + var(--i,0)*50ms)}
+.view.detail .dimg img,.view.detail .bcover img{animation:settle .55s var(--e-out)}
+/* 3. exits shorter than entrances */
+#sheet.closing .scrim{animation:fo .16s var(--e-in) forwards}
+#sheet.closing .sheet{animation:down .18s var(--e-in) forwards}
+.ob.closing{animation:fo .16s var(--e-in) forwards;pointer-events:none}
+.toast.out{animation:popout .14s var(--e-in) forwards}
+details.acc[open] .prose{animation:rise .22s var(--e-out)}
+/* 5. squash and stretch on the switch knob */
+.sw.anim.on:after{animation:swOn .26s var(--e-io)}
+.sw.anim:not(.on):after{animation:swOff .26s var(--e-io)}
+/* 6. anticipation + delight: hearts wind up, then pop (bounce only here) */
+.save.pop svg.i,.cb.pop svg.i,.fbtn.pop svg.i{animation:heart .45s var(--e-out)}
+.tab.bump svg.i{animation:bump .3s var(--e-out)}
+/* 8. arcs: the heart is thrown to My Herts */
+.fly{position:fixed;z-index:80;pointer-events:none;animation:flyx .55s cubic-bezier(.3,.6,.6,1) forwards}
+.fly i{display:block;color:var(--red);animation:flyy .55s cubic-bezier(.5,-0.5,.75,.6) forwards}
+.fly svg{width:18px;height:18px;display:block;fill:currentColor}
+/* press feedback: a quick squeeze on tap */
+.card .ph,.gcard .cv,.row,.pill,.chip,.pick,.obtn,.pbtn,.cta a,.biz,.townbtn,.search,.opt,.srow,.cb,.save,.tab svg.i{transition:transform .16s var(--e-out)}
+.card:active .ph,.gcard:active .cv,.biz:active,.pill:active,.chip:active,.pick:active,.obtn:active,.pbtn:active,.cta a:active,.townbtn:active,.search:active{transform:scale(.97)}
+.row:active,.opt:active,.srow:active{transform:scale(.985)}
+.cb:active,.save:active,.tab:active svg.i{transform:scale(.88)}
+
+/* ---------- polish ---------- */
+/* numbers that don't dance */
+.badge,.tab i,.pill em,.mini,.evd,.kv,.fact span,.step,.newdot,.card .who,.row .tx span{font-variant-numeric:tabular-nums}
+/* no lonely last words */
+h1,h2,h3,.card h4,.row .tx b,.empty b,.gcard .cv span,.eg b{text-wrap:balance}
+p,.prose,.empty,.note,.gcard p{text-wrap:pretty}
+/* nested corners: inner radius = outer radius minus padding */
+.biz{border-radius:18px}
+.biz .lg{border-radius:6px}
+.facts{border-radius:16px}
+/* scrollers fade at the edges so people know there's more */
+.hs,.chips{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 30px),transparent)}
+/* buttons that feel real: soft layered shadow and a tiny top highlight */
+.pbtn,.cta a{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 1px rgba(120,10,15,.12),0 3px 8px rgba(188,27,34,.2)}
+.chip.on,.pick.on,.fbtn.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),var(--sh-sm)}
+.pbtn:active,.cta a:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 2px rgba(188,27,34,.2)}
+.toast{box-shadow:var(--sh-md)}
+.sheet{box-shadow:0 -1px 0 rgba(15,23,42,.04),0 -8px 30px rgba(15,23,42,.12)}
+/* optical centring: trust the eye, not the maths */
+.cb[data-act="back"] svg.i{transform:translateX(-1px)}
+.save svg.i,.cb[data-save] svg.i{margin-top:1px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}.fly{display:none}}
 </style>
 </head>
 <body>
@@ -364,7 +428,7 @@ function tgSync(want){
 }
 let saved = new Set(store.get('saved', []));
 let townSel = store.get('town', 0);
-let tab = 'home', dealCat = 0, mineTab = 'foryou';
+let tab = 'home', dealCat = 0, mineTab = 'foryou', segPrev = 'foryou';
 /* Personal choices, kept only on this phone (no account needed) */
 let prefs = Object.assign({ towns:[], interests:[], notify:false, onboarded:false }, store.get('prefs', {}));
 let favs = new Set(store.get('favs', []));       // favourite businesses
@@ -415,7 +479,7 @@ const saveBtn = (id, cls='save') => `<span role="button" aria-label="Save" class
 
 /* ----- components ----- */
 const card = d => `<a class="card" href="#deal-${d.id}">
-  <div class="ph">${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy">` : ''}${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ''}${saveBtn(d.id)}${d.features.includes(375) ? '<span class="star">★</span>' : ''}</div>
+  <div class="ph">${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy">` : ''}${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ''}${saveBtn(d.id)}${d.features.includes(375) ? '<span class="star" aria-label="Exclusive to Herts Deals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg></span>' : ''}</div>
   <div class="who">${featIds.includes(d.id) ? '<span class="ft">Featured</span> · ' : ''}${esc(d.co.name)}</div><h4>${esc(d.title)}</h4><div class="where">${ic('pin')}${esc(tn(d.towns))}</div></a>`;
 const row = d => `<a class="row" href="#deal-${d.id}"><span class="th">${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy">` : ''}</span>
   <span class="tx"><b>${esc(d.title)}</b><span>${esc(d.co.name)} · ${esc(tn(d.towns))}</span>${d.badge ? `<br><span class="mini">${esc(d.badge)}</span>` : ''}</span>${ic('right').replace('class="i"','class="i chev"')}</a>`;
@@ -467,7 +531,8 @@ function Guides(){
 }
 function Mine(){
   const head = `<header class="bar"><h1>My Herts</h1><button class="iconbtn gear" data-go="settings" aria-label="Settings">${ic('gear')}</button></header>`;
-  const seg = `<div class="seg">${[['foryou','For you'],['favs','Favourites'],['saved','Saved']].map(([k,l]) => `<button class="${mineTab===k?'on':''}" data-mine="${k}">${l}</button>`).join('')}</div>`;
+  const segK = ['foryou','favs','saved'], ki = segK.indexOf(mineTab), pi = segK.indexOf(segPrev); segPrev = mineTab;
+  const seg = `<div class="seg"><i class="segi ${pi > -1 && pi !== ki ? 'mv' : ''}" style="--k:${ki};--p:${pi}"></i>${[['foryou','For you'],['favs','Favourites'],['saved','Saved']].map(([k,l]) => `<button class="${mineTab===k?'on':''}" data-mine="${k}">${l}</button>`).join('')}</div>`;
   let body = '';
   if (mineTab === 'foryou') {
     const fy = forYou().slice(0, 40);
@@ -716,11 +781,12 @@ function renderOb(){
     f = `<button class="pbtn" data-ob="enable">${ic('bell')}Turn on notifications</button><button class="sbtn" data-ob="finish">Not now</button>`;
   }
   el.innerHTML = `<div class="obh">${h}</div><div class="obb">${b}</div><div class="obf">${f}</div>`;
+  stagger(el, '.obh>*,.grp,.pick,.eg');
 }
 function finishOb(){
   prefs.towns = [...ob.towns]; prefs.interests = [...ob.interests];
   if (ob.mode === 'welcome') { prefs.onboarded = true; if (prefs.towns.length === 1 && !townSel) { townSel = prefs.towns[0]; store.set('town', townSel); } }
-  ob = null; document.getElementById('ob')?.remove(); savePrefs();
+  ob = null; closeOb(); savePrefs();
   if (detail && location.hash === '#settings') openDetail(SettingsPage()); else renderTab();
 }
 async function turnOnNotifications(){
@@ -737,7 +803,7 @@ const fmtDate = s => { s = String(s); if (!/^\d{8}$/.test(s)) return s; const dt
 /* ----- router ----- */
 const root = document.getElementById('root');
 let detail = false;
-function renderTab(){
+function renderTab(quiet){
   const html = ({home:Home, deals:Deals, towns:Towns, guides:Guides, mine:Mine, search:Search}[tab] || Home)();
   root.querySelector('.view[data-tab]')?.remove();
   const v = document.createElement('div'); v.className = 'view'; v.dataset.tab = tab; v.innerHTML = html;
@@ -745,6 +811,7 @@ function renderTab(){
   v.addEventListener('scroll', () => v.querySelector('.bar')?.classList.toggle('scrolled', v.scrollTop > 4), { passive:true });
   if (tab === 'mine' && mineTab === 'foryou') { const top = forYou()[0]; if (top && top.date > seenAt) { seenAt = top.date; store.set('seenAt', seenAt); } }
   if (tab === 'search') { const q = document.getElementById('q'); q.addEventListener('input', e => runSearch(e.target.value)); setTimeout(() => q.focus(), 50); }
+  if (!quiet) stagger(v, '.intro,.search,.sh,.hs>*,.grid>*,.rows>*,.pills>*,.glist>*,.chips>*,.lbl,.empty,.seg');
   renderTabs();
 }
 function renderTabs(){
@@ -752,7 +819,28 @@ function renderTabs(){
   const n = newCount();
   document.getElementById('tabs').innerHTML = t.map(([k,i,l]) => `<button class="tab ${tab===k?'on':''}" data-go="${k}">${ic(i)}${l}${k==='mine'&&n?`<i>${n > 9 ? '9+' : n}</i>`:''}</button>`).join('');
 }
-function openDetail(html, keep){ const old = root.querySelector('[data-detail]'), y = keep && old ? old.scrollTop : 0; root.querySelectorAll('[data-detail],[data-cta]').forEach(e => e.remove()); root.insertAdjacentHTML('beforeend', html); detail = true; if (y) { const v = root.querySelector('[data-detail]'); if (v) v.scrollTop = y; } }
+function openDetail(html, keep){ const old = root.querySelector('[data-detail]'), y = keep && old ? old.scrollTop : 0; root.querySelectorAll('[data-detail],[data-cta]').forEach(e => e.remove()); root.insertAdjacentHTML('beforeend', html); detail = true; const v = root.querySelector('[data-detail]'); if (y && v) v.scrollTop = y;
+  if (v && !keep) stagger(v, '.dbody>*,.bhead>*,.tband>*,.art>*,.ttl>*,.set>*,.rows>*,.grid>*,.sec,.blk', 90); }
+/* Entrances: everything on screen rises in, 50ms apart (capped so long lists never feel slow). */
+function stagger(scope, sel, base){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const H = innerHeight, W = innerWidth; let i = 0;
+  scope.querySelectorAll(sel).forEach(el => { if (el.closest('.st')) return; const r = el.getBoundingClientRect(); if (r.top > H || r.left > W || i > 11) return;
+    el.style.setProperty('--i', i++); if (base) el.style.setProperty('--d', base + 'ms'); el.classList.add('st');
+    el.addEventListener('animationend', ev => { if (ev.target === el) el.classList.remove('st'); }, { once:false }); });
+}
+function closeSheet(){ const s = document.getElementById('sheet'); if (!s || s.classList.contains('closing')) return !!s; s.classList.add('closing'); setTimeout(() => s.remove(), 180); return true; }
+function closeOb(){ const o = document.getElementById('ob'); if (!o) return; o.removeAttribute('id'); o.classList.add('closing'); setTimeout(() => o.remove(), 160); }
+/* Delight: the heart winds up and pops, then a copy is thrown in an arc to My Herts. */
+function celebrate(btn){
+  btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); setTimeout(() => btn.classList.remove('pop'), 500);
+  const t = document.querySelector('.tab[data-go="mine"]'); if (!t || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const a = btn.getBoundingClientRect(), b = t.querySelector('svg').getBoundingClientRect();
+  const f = document.createElement('div'); f.className = 'fly'; f.style.left = (a.left + a.width/2 - 9) + 'px'; f.style.top = (a.top + a.height/2 - 9) + 'px';
+  f.style.setProperty('--dx', (b.left + b.width/2 - a.left - a.width/2) + 'px'); f.style.setProperty('--dy', (b.top + b.height/2 - a.top - a.height/2) + 'px');
+  f.innerHTML = '<i><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></i>';
+  setTimeout(() => { document.body.appendChild(f); setTimeout(() => { f.remove(); const tt = document.querySelector('.tab[data-go="mine"]'); if (tt) { tt.classList.add('bump'); setTimeout(() => tt.classList.remove('bump'), 320); } }, 560); }, 120);
+}
 function closeDetail(){ root.querySelectorAll('[data-cta]').forEach(e => e.remove()); const v = root.querySelector('[data-detail]'); if (v) { v.classList.add('leaving'); setTimeout(() => v.remove(), 220); } detail = false; }
 function route(){
   const h = location.hash.slice(1); let m;
@@ -767,7 +855,7 @@ function route(){
   if (detail) closeDetail();
 }
 function copyOld(v){ const t = document.createElement('textarea'); t.value = v; t.setAttribute('readonly',''); t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch(e){} t.remove(); }
-function toast(m){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.getElementById('shell').appendChild(t); setTimeout(() => t.remove(), 1700); }
+function toast(m){ document.querySelectorAll('.toast').forEach(x => x.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.getElementById('shell').appendChild(t); setTimeout(() => t.classList.add('out'), 1600); setTimeout(() => t.remove(), 1750); }
 function townSheet(){
   const s = document.createElement('div'); s.id = 'sheet';
   const ts = infoTowns();
@@ -781,7 +869,7 @@ document.addEventListener('click', e => {
   if (el.dataset.obt || el.dataset.obi) { const id = +(el.dataset.obt || el.dataset.obi), set = el.dataset.obt ? ob.towns : ob.interests;
     set.has(id) ? set.delete(id) : set.add(id); el.classList.toggle('on', set.has(id)); return; }
   if (el.dataset.ob) { const a = el.dataset.ob;
-    if (a === 'cancel') { ob = null; document.getElementById('ob')?.remove(); return; }
+    if (a === 'cancel') { ob = null; closeOb(); return; }
     if (a === 'skip') { ob.towns.clear(); ob.i = ob.steps.length - 1; if (ob.steps[ob.i] !== 'notify') return finishOb(); renderOb(); return; }
     if (a === 'next') { if (ob.i < ob.steps.length - 1) { ob.i++; renderOb(); } else finishOb(); return; }
     if (a === 'finish') return finishOb();
@@ -789,19 +877,22 @@ document.addEventListener('click', e => {
     return; }
   if (el.dataset.fav) { e.preventDefault(); const id = +el.dataset.fav, c = cos[id];
     favs.has(id) ? (favs.delete(id), toast('Removed from favourites')) : (favs.add(id), toast(prefs.notify ? 'Favourited. We’ll tell you about new deals' : 'Added to favourites'));
-    saveFavs(); document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.outerHTML = favBtn(c)); renderTabs();
-    if (tab === 'mine' && !detail) renderTab(); return; }
+    saveFavs(); const on = favs.has(id); document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.outerHTML = favBtn(c)); renderTabs();
+    if (on) { const nb = (el.closest('.view') || document).querySelector(`[data-fav="${id}"]`); if (nb) celebrate(nb); }
+    if (tab === 'mine' && !detail) renderTab(true); return; }
   if (el.dataset.mine) { mineTab = el.dataset.mine; renderTab(); return; }
   if (el.dataset.act === 'pick-towns') { showOb(['towns'], 'edit'); return; }
   if (el.dataset.act === 'pick-interests') { showOb(['interests'], 'edit'); return; }
   if (el.dataset.act === 'notify') { const sw = el.querySelector('.sw');
-    if (prefs.notify) { prefs.notify = false; savePrefs(); sw.classList.remove('on'); toast('Notifications off'); }
-    else turnOnNotifications().then(ok => { savePrefs(); sw.classList.toggle('on', ok); if (ok) toast('Notifications on'); });
+    const flick = () => { sw.classList.add('anim'); setTimeout(() => sw.classList.remove('anim'), 300); };
+    if (prefs.notify) { prefs.notify = false; savePrefs(); flick(); sw.classList.remove('on'); toast('Notifications off'); }
+    else turnOnNotifications().then(ok => { savePrefs(); if (ok) { flick(); sw.classList.add('on'); toast('Notifications on'); } });
     return; }
   if (el.dataset.save) { e.preventDefault(); e.stopPropagation(); const id = +el.dataset.save;
     saved.has(id) ? (saved.delete(id), toast('Removed from Saved')) : (saved.add(id), toast('Saved'));
     store.set('saved', [...saved]); document.querySelectorAll(`[data-save="${id}"]`).forEach(b => b.classList.toggle('on', saved.has(id))); renderTabs();
-    if (tab === 'mine' && !detail) renderTab(); return; }
+    if (saved.has(id)) celebrate(el);
+    if (tab === 'mine' && !detail) renderTab(true); return; }
   if (el.dataset.share) { const url = el.dataset.share;
     if (window.hdNative && hdNative.share) hdNative.share(url); else if (navigator.share) navigator.share({ url }).catch(() => {}); else navigator.clipboard?.writeText(url).then(() => toast('Link copied')); return; }
   if (el.dataset.more) { const b = document.getElementById(el.dataset.more); b.classList.remove('clamp'); el.remove(); return; }
@@ -810,11 +901,12 @@ document.addEventListener('click', e => {
   if (el.dataset.jump) { const t = document.getElementById('tg-' + el.dataset.jump); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ behavior:'smooth', block:'start' }); } return; }
   if (el.dataset.go) { location.hash = el.dataset.go; return; }
   if (el.dataset.cat !== undefined) { dealCat = +el.dataset.cat; renderTab(); return; }
-  if (el.dataset.town !== undefined) { townSel = +el.dataset.town; store.set('town', townSel); document.getElementById('sheet')?.remove(); renderTab(); return; }
+  if (el.dataset.town !== undefined) { townSel = +el.dataset.town; store.set('town', townSel); closeSheet(); renderTab(); return; }
   if (el.dataset.act === 'town') townSheet();
-  if (el.dataset.act === 'close') document.getElementById('sheet')?.remove();
+  if (el.dataset.act === 'close') closeSheet();
   if (el.dataset.act === 'back') { if (history.state && history.state.n || sessionStorage.getItem('hd_nav')) history.back(); else location.hash = tab; }
 });
+document.addEventListener('touchstart', () => {}, { passive:true });
 window.addEventListener('hashchange', () => { try { sessionStorage.setItem('hd_nav','1'); } catch(e){} route(); });
 
 function start(data){ window.hdNative && hdNative.ready(); index(data); tgSync(data.towns_version); const h = location.hash.slice(1); if (['deals','towns','guides','search'].includes(h)) tab = h; renderTab(); route();
@@ -823,7 +915,7 @@ const cached = store.get('feed', null);
 if (cached) { try { start(cached); } catch (e) { window.hdNative && hdNative.ready(); } }
 fetch(FEED, { credentials:'omit' }).then(r => r.json()).then(data => {
   store.set('feed', data);
-  if (!cached) start(data); else { tgSync(data.towns_version); if (data.generated !== cached.generated || JSON.stringify(data.featured) !== JSON.stringify(cached.featured)) { index(data); if (!detail) renderTab(); } }
+  if (!cached) start(data); else { tgSync(data.towns_version); if (data.generated !== cached.generated || JSON.stringify(data.featured) !== JSON.stringify(cached.featured)) { index(data); if (!detail) renderTab(true); } }
 }).catch(() => { if (cached) return;
   fetch('feed.json').then(r => r.json()).then(start).catch(() => { window.hdNative && hdNative.ready(); root.innerHTML = '<div class="empty"><b>You’re offline</b>Connect to the internet to load local deals.</div>'; }); });
 /* Opens a deal from a notification. A brand-new deal may not be in the saved copy yet, so fetch the latest first. */
@@ -832,7 +924,7 @@ function openDeal(id){
   if (dealById && dealById[id]) { location.hash = 'deal-' + id; return; }
   fetch(FEED + '?t=' + Date.now(), { credentials:'omit' }).then(r => r.json()).then(data => { store.set('feed', data); index(data); renderTab(); location.hash = dealById[id] ? 'deal-' + id : 'mine'; }).catch(() => { location.hash = 'mine'; });
 }
-window.hdApp = { isDetail: () => !!detail, closeSheet: () => { if (document.getElementById('ob') && ob && ob.mode !== 'welcome') { ob = null; document.getElementById('ob').remove(); return true; } const s = document.getElementById('sheet'); if (s) { s.remove(); return true; } return false; }, tab: () => tab, openDeal, toast };
+window.hdApp = { isDetail: () => !!detail, closeSheet: () => { if (document.getElementById('ob') && ob && ob.mode !== 'welcome') { ob = null; closeOb(); return true; } return closeSheet(); }, tab: () => tab, openDeal, toast };
 })();
 </script>
 </body>
