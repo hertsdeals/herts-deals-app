@@ -54,6 +54,31 @@ workflows:
         track: internal
         submit_as_draft: true
 
+  ios-simulator:
+    name: iPhone preview (simulator, for App Preview)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install
+        script: npm ci
+      - name: Bundle the latest deals
+        script: curl -fsS https://hertsdeals.co.uk/wp-json/hd/v1/app -o www/feed.json || echo "Keeping bundled feed"
+      - name: Refresh bundled town guides
+        script: curl -fsS https://hertsdeals.co.uk/wp-json/hd/v1/towns -o /tmp/towns.json && mv /tmp/towns.json www/towns.json || echo "Keeping bundled town guides"
+      - name: Sync web code into iOS
+        script: npx cap sync ios
+      - name: Build for the iPhone simulator
+        script: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/sim CODE_SIGNING_ALLOWED=NO build
+          cd build/sim/Build/Products/Debug-iphonesimulator && zip -qry "$CM_BUILD_DIR/HertsDeals-simulator.zip" App.app
+    artifacts:
+      - HertsDeals-simulator.zip
+
   ios-release:
     name: iPhone release (TestFlight)
     instance_type: mac_mini_m2
