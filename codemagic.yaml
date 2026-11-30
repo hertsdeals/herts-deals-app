@@ -32,9 +32,7 @@ workflows:
       node: 22
       java: 21
       android_signing:
-        - herts_deals_upload_key        # add in Codemagic > Code signing identities
-      groups:
-        - google_play                   # GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        - herts_deals_upload            # Codemagic > Code signing identities > Android keystores
     scripts:
       - name: Install
         script: npm ci
@@ -48,11 +46,13 @@ workflows:
         script: cd android && ./gradlew bundleRelease -PversionCode=$BUILD_NUMBER
     artifacts:
       - android/app/build/outputs/bundle/**/*.aab
-    publishing:
-      google_play:
-        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
-        track: internal
-        submit_as_draft: true
+    # First release is uploaded to Play Console by hand (Google requires it).
+    # Later: add a Google Play service account as group "google_play" and restore:
+    # publishing:
+    #   google_play:
+    #     credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+    #     track: internal
+    #     submit_as_draft: true
 
   ios-simulator:
     name: iPhone preview (simulator, for App Preview)
