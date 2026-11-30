@@ -35,8 +35,10 @@ The iPhone and Android app for Herts Deals (hertsdeals.co.uk), a local guide to 
 - Dan chooses home-screen featured deals at Tools > App featured deals (snippet copy: `website/featured-deals-snippet.php`), in order, with optional end dates. The feed gets `featured: [{id, until}]`. Featured deals show first (first in the chosen town if one is picked), labelled "Featured". Paid placement must stay labelled.
 
 ## App icon
-- White background, red logo (`#BC1B22`). Vector source: `assets/source/herts-deals-logo-traced.svg` (traced from the website logo). `assets/icon-only.png` (logo ~74% wide), `assets/icon-foreground.png` (Android adaptive, logo ~78% wide, because the template insets it 16.7%), `assets/icon-background.png` (white).
-- Regenerate with `npx capacitor-assets generate --iconBackgroundColor '#ffffff' --splashBackgroundColor '#ffffff' --splashBackgroundColorDark '#0D3B66'`, then delete the `icons/` folder and `www/manifest.json` it creates and revert its reformatting of `AndroidManifest.xml`.
+- White background, red logo (`#BC1B22`). Vector source: `assets/source/herts-deals-logo-traced.svg` (traced from the website logo).
+- Icons are made straight from the SVG by a script (not capacitor-assets), so they stay sharp: Android adaptive foreground at full size per density (108dp: 432px at xxxhdpi), logo 53% wide so it fits the round mask; background white; legacy and round icons at 48dp; iOS 1024px with the logo 74% wide, no transparency.
+- `mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml` use the layers directly, with no 16.7% inset (the inset made a 192px layer stretch and look blurry).
+- Test builds must be started from the branch the work is on; build 6 came from `main` and still had the old blue icon.
 
 ## Accounts and store setup (status 25 Nov 2026)
 - Apple: team Herts Deals Ltd, Team ID 2Q455TPTMZ. App ID `uk.co.hertsdeals.app` registered with Push Notifications. App Store Connect app "Herts Deals" (Apple ID 6839207282, SKU HERTSDEALS1, English U.K.). App Privacy published: Device ID only, App Functionality, not linked, no tracking. Privacy policy https://hertsdeals.co.uk/privacy-policy/ (section 8 covers the app).
