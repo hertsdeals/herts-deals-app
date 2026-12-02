@@ -25,6 +25,12 @@ The iPhone and Android app for Herts Deals (hertsdeals.co.uk), a local guide to 
 - `native.js` must load before the main app script: when there is a saved feed the app starts immediately, and `hdNative.ready()` (which hides the splash screen, `launchAutoHide: false`) has to exist by then. native.js also hides the splash after 5s as a safety net.
 - Deal grids use `repeat(2,minmax(0,1fr))`; plain `1fr` let long business names widen a column and the page scroll sideways.
 
+## iPad and Mac layout
+- One stylesheet serves every screen. The side margin is the variable `--gx` (18px on phones); use `var(--gx)` for any new horizontal padding, never a fixed 18px.
+- The iPad block (`@media (min-width:744px) and (min-height:600px)`, near the end of the styles) turns the tab bar into a side rail (`--rail` 92px, 236px with logo and labels at 1100px+), centres content (`--maxw` 1080px for tabs, 820px for detail pages, via `--side`), makes grids and lists multi-column, shows car park cards side by side and opens pop-up panels in the middle. The height condition keeps phones turned sideways on the phone layout; Split View strips under 744px also use the phone layout.
+- Macs with Apple chips run the iPad app (enabled in App Store Connect > Pricing and Availability), so they get the same layout plus hover effects (`hover:hover` block).
+- Test at 744×1133 (iPad mini), 820×1180 (Air portrait), 1180×820 (landscape) and 402×874 (iPhone) before shipping a layout change.
+
 ## Town guides
 - Town pages show the full local guide from the website: at a glance, markets, shops, parking (car park cards with tap-to-copy pay-by-app codes and Directions, price tables, bus routes folded), landmarks, FAQs and nearby towns.
 - Source of truth is the website: term meta `hd_town_guide_new` (else `hd_town_guide`) and `hd_town_glance` on each Location (snippet 166 shows it on the site). The old feed field `towns[].guide` only reads `hd_town_guide`, which is out of date; don't use it for new work.
