@@ -54,7 +54,7 @@ The iPhone and Android app for Herts Deals (hertsdeals.co.uk), a local guide to 
 - Codemagic (Dan's personal account, 500 free macOS minutes a month; builds can queue ~15 min). Android test build works. The iPhone TestFlight workflow still needs an App Store Connect API key added as the Codemagic integration "Herts Deals". The Android release workflow needs the upload keystore and the Google Play service account.
 
 ## Where things stand
-- Work is on branch `push-notifications-and-favourites` (towns, interests, notifications, favourites, My Herts, all towns listed, splash fix, grid fix, new icon). Merge into `main` once Dan has tested an Android build from the branch on his phone.
+- 2 Dec: branch `push-notifications-and-favourites` merged into `main` (fast-forward) at Dan's request. Build from `main` from now on.
 - Debug APKs from Codemagic aren't signed with the same key each time, so Dan must uninstall the old test app before installing a new one.
 - 25 Nov: town guides and featured deals built in the app. The two website snippets above still need installing in Code Snippets (my attempt to install them was blocked; Dan to approve or paste them). Until then the app uses the bundled `www/towns.json` and no featured list.
 - To do: Dan tests build #5 (reopen several times, test notification to topic `town_249` = Hertford from the Firebase console); then iPhone TestFlight setup; Play Data safety; store listings (screenshots, descriptions); merge to main and submit.
