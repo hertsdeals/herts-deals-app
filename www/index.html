@@ -770,7 +770,10 @@ function townGuide(html){
     const acts = document.createElement('div'); acts.className = 'acts';
     c.querySelectorAll('p').forEach(p => { if (!/pay-by-app location code/i.test(p.textContent)) return;
       const txt = (p.querySelector('strong') || p).textContent, btns = [];
-      const apps = ((p.querySelector('.hp-apps') || {}).textContent || '').trim(), one = apps.match(/^Use it in the (.+) app\.?$/i);
+      /* The app names sit in the next paragraph (<p class="hp-note hp-apps">), so app versions before 1.2 still show them as text */
+      const ap = p.querySelector('.hp-apps') || (p.nextElementSibling && p.nextElementSibling.classList.contains('hp-apps') ? p.nextElementSibling : null);
+      const apps = ((ap || {}).textContent || '').trim(), one = apps.match(/^Use it in the (.+) app\.?$/i);
+      if (ap && ap !== p && ap.parentNode) ap.remove();
       const label = one ? `${esc(one[1])} code · tap to copy` : 'Pay-by-app code · tap to copy';
       const more = !one && apps ? `<span class="apps">${esc(apps.replace(/^Use it in /i, 'Works in '))}</span>` : '';
       txt.replace(/(\d{5,9})(?:\s*\(([^)]+)\))?/g, (m, code, lab) => { btns.push(`<button class="code" data-copy="${code}">${ic('copy')}${code}${lab ? ` <small>${esc(lab)}</small>` : ''}</button>`); });
