@@ -191,6 +191,7 @@ details.acc{scroll-margin-top:calc(70px + var(--st))}
 .tg .codes{margin:0 0 8px}
 .tg .codes b{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .tg .codes div{display:flex;flex-wrap:wrap;gap:6px}
+.tg .codes .apps{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin:6px 0 0}
 .tg a.hp-dir{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
 .tg details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:0 0 10px}
 .tg details summary{padding:12px 0;font-weight:600;color:var(--ink);cursor:pointer}
@@ -762,13 +763,18 @@ function townGuide(html){
   /* "Parking at a glance" box */
   box.querySelectorAll('h4').forEach(h => { if (!/at a glance/i.test(h.textContent)) return; const ul = h.nextElementSibling;
     if (ul && ul.tagName === 'UL') { const w = document.createElement('div'); w.className = 'tgat'; h.before(w); w.append(h, ul); } });
-  /* Car park cards: pay-by-app codes become copy buttons; Directions sits with them */
+  /* Car park cards: pay-by-app codes become copy buttons; Directions sits with them.
+     The guide names the app(s) in <span class="hp-apps">: one app ("Use it in the PayByPhone app.")
+     goes in the label; several (National Parking Platform councils) show as a line under the codes. */
   box.querySelectorAll('.hp-card').forEach(c => {
     const acts = document.createElement('div'); acts.className = 'acts';
     c.querySelectorAll('p').forEach(p => { if (!/pay-by-app location code/i.test(p.textContent)) return;
       const txt = (p.querySelector('strong') || p).textContent, btns = [];
+      const apps = ((p.querySelector('.hp-apps') || {}).textContent || '').trim(), one = apps.match(/^Use it in the (.+) app\.?$/i);
+      const label = one ? `${esc(one[1])} code · tap to copy` : 'Pay-by-app code · tap to copy';
+      const more = !one && apps ? `<span class="apps">${esc(apps.replace(/^Use it in /i, 'Works in '))}</span>` : '';
       txt.replace(/(\d{5,9})(?:\s*\(([^)]+)\))?/g, (m, code, lab) => { btns.push(`<button class="code" data-copy="${code}">${ic('copy')}${code}${lab ? ` <small>${esc(lab)}</small>` : ''}</button>`); });
-      if (btns.length) { const w = document.createElement('div'); w.className = 'codes'; w.innerHTML = `<b>Pay-by-app code · tap to copy</b><div>${btns.join('')}</div>`; p.replaceWith(w); } });
+      if (btns.length) { const w = document.createElement('div'); w.className = 'codes'; w.innerHTML = `<b>${label}</b><div>${btns.join('')}</div>${more}`; p.replaceWith(w); } });
     c.querySelectorAll('a.hp-dir').forEach(a => { a.innerHTML = ic('pin') + 'Directions'; acts.appendChild(a); });
     if (acts.children.length) c.appendChild(acts); });
   /* Split into sections at each <h3> */
